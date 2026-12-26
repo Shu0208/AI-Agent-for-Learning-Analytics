@@ -1,0 +1,316 @@
+{
+  "version": "hw4-web",
+  "source": "# 依停留時間計算停車費。\nminutes = int(input())\nhours = (minutes + 59) // 60\nfirst = min(hours, 2) * 30\nmiddle = min(max(hours - 2, 0), 3) * 20\nlast = max(hours - 5, 0) * 10\nprint(min(first + middle + last, 160))\n",
+  "run_id": "20261226T124247Z-a7a46abc97c0",
+  "started": "2026-12-26T12:42:47.120605+00:00",
+  "task": "02_parking",
+  "language": "zh-Hant",
+  "submission": "S01.py",
+  "sha256": "2a4b7c8ff940d0875fcaccb9293e83fefbd9b0df18f45ea7046e00d956039b3e",
+  "model": "llama3.2:3b",
+  "ollama_url": "http://host.containers.internal:11434",
+  "max_checks": 2,
+  "trace": [
+    {
+      "type": "user_input",
+      "task": "02_parking",
+      "submission": "S01.py",
+      "language": "zh-Hant"
+    },
+    {
+      "type": "event",
+      "event": "decision",
+      "by": "workflow",
+      "action": "run_official",
+      "reason": "Apply identical official cases before diagnostic checks."
+    },
+    {
+      "type": "tool_call",
+      "name": "run_official",
+      "case_id": null
+    },
+    {
+      "type": "observation",
+      "observation": [
+        {
+          "case_id": "T01",
+          "stdin": "61\n",
+          "expected_stdout": "60\n",
+          "status": "pass",
+          "actual_stdout": "60\n"
+        },
+        {
+          "case_id": "T02",
+          "stdin": "0\n",
+          "expected_stdout": "0\n",
+          "status": "pass",
+          "actual_stdout": "0\n"
+        },
+        {
+          "case_id": "T03",
+          "stdin": "1\n",
+          "expected_stdout": "30\n",
+          "status": "pass",
+          "actual_stdout": "30\n"
+        },
+        {
+          "case_id": "T04",
+          "stdin": "60\n",
+          "expected_stdout": "30\n",
+          "status": "pass",
+          "actual_stdout": "30\n"
+        },
+        {
+          "case_id": "T05",
+          "stdin": "120\n",
+          "expected_stdout": "60\n",
+          "status": "pass",
+          "actual_stdout": "60\n"
+        },
+        {
+          "case_id": "T06",
+          "stdin": "121\n",
+          "expected_stdout": "80\n",
+          "status": "pass",
+          "actual_stdout": "80\n"
+        },
+        {
+          "case_id": "T07",
+          "stdin": "300\n",
+          "expected_stdout": "120\n",
+          "status": "pass",
+          "actual_stdout": "120\n"
+        },
+        {
+          "case_id": "T08",
+          "stdin": "301\n",
+          "expected_stdout": "130\n",
+          "status": "pass",
+          "actual_stdout": "130\n"
+        },
+        {
+          "case_id": "T09",
+          "stdin": "540\n",
+          "expected_stdout": "160\n",
+          "status": "pass",
+          "actual_stdout": "160\n"
+        },
+        {
+          "case_id": "T10",
+          "stdin": "1440\n",
+          "expected_stdout": "160\n",
+          "status": "pass",
+          "actual_stdout": "160\n"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "event": "model_call"
+    },
+    {
+      "type": "event",
+      "event": "decision",
+      "by": "model",
+      "action": "grade",
+      "reason": "已經看到 failed official case T01，原因是因為 input 1440 會導致錯誤計算。"
+    },
+    {
+      "type": "event",
+      "event": "model_call"
+    },
+    {
+      "type": "event",
+      "event": "grading_draft",
+      "draft": {
+        "main_algorithm": {
+          "points": 10,
+          "evidence": "L2",
+          "reason": "正確計算停車費的主要算法。"
+        },
+        "boundary": {
+          "points": 10,
+          "evidence": "L3",
+          "reason": "正確處理時間的邊界條件。"
+        },
+        "specification": {
+          "points": 10,
+          "evidence": "L4",
+          "reason": "正確計算第一小時的費用。"
+        },
+        "readability": {
+          "points": 5,
+          "evidence": "L5",
+          "reason": "正確計算中間小時的費用。"
+        },
+        "suggestion": "考慮使用變數來表示不同時間段的費用，增加程式的可讀性。"
+      }
+    },
+    {
+      "type": "event",
+      "event": "model_call"
+    },
+    {
+      "type": "event",
+      "event": "review_decision",
+      "decision": {
+        "action": "keep",
+        "criterion": "specification",
+        "points": 10,
+        "evidence": "L4",
+        "reason": "正確計算第一小時的費用。"
+      }
+    },
+    {
+      "type": "event",
+      "event": "evidence_review",
+      "revised": {
+        "main_algorithm": {
+          "points": 10,
+          "evidence": "L2",
+          "reason": "正確計算停車費的主要算法。"
+        },
+        "boundary": {
+          "points": 10,
+          "evidence": "L3",
+          "reason": "正確處理時間的邊界條件。"
+        },
+        "specification": {
+          "points": 10,
+          "evidence": "L4",
+          "reason": "正確計算第一小時的費用。"
+        },
+        "readability": {
+          "points": 5,
+          "evidence": "L5",
+          "reason": "正確計算中間小時的費用。"
+        },
+        "suggestion": "考慮使用變數來表示不同時間段的費用，增加程式的可讀性。"
+      }
+    }
+  ],
+  "result": {
+    "official_passes": 10,
+    "official_count": 10,
+    "functional_points": 60,
+    "dimensions": {
+      "main_algorithm": {
+        "points": 10,
+        "evidence": "L2",
+        "reason": "正確計算停車費的主要算法。"
+      },
+      "boundary": {
+        "points": 10,
+        "evidence": "L3",
+        "reason": "正確處理時間的邊界條件。"
+      },
+      "specification": {
+        "points": 10,
+        "evidence": "L4",
+        "reason": "正確計算第一小時的費用。"
+      },
+      "readability": {
+        "points": 5,
+        "evidence": "L5",
+        "reason": "正確計算中間小時的費用。"
+      }
+    },
+    "flags": [],
+    "evidence_id": "T01",
+    "observation": "T01，輸入 '61\\n'，實際 '60\\n'，預期 '60\\n'。",
+    "status": "proposed",
+    "total": 95,
+    "algorithm": {
+      "points": 20,
+      "main": 10,
+      "boundary": 10,
+      "reason": "正確計算停車費的主要算法。 正確處理時間的邊界條件。"
+    },
+    "specification": {
+      "points": 10,
+      "evidence": "L4",
+      "reason": "正確計算第一小時的費用。"
+    },
+    "readability": {
+      "points": 5,
+      "evidence": "L5",
+      "reason": "正確計算中間小時的費用。"
+    },
+    "feedback": "十個正式案例全部通過。",
+    "cited_source": "L5: middle = min(max(hours - 2, 0), 3) * 20",
+    "source_basis": "model"
+  },
+  "finished": "2026-12-26T12:42:53.305073+00:00",
+  "test_results": [
+    {
+      "case_id": "T01",
+      "stdin": "61\n",
+      "expected_stdout": "60\n",
+      "status": "pass",
+      "actual_stdout": "60\n"
+    },
+    {
+      "case_id": "T02",
+      "stdin": "0\n",
+      "expected_stdout": "0\n",
+      "status": "pass",
+      "actual_stdout": "0\n"
+    },
+    {
+      "case_id": "T03",
+      "stdin": "1\n",
+      "expected_stdout": "30\n",
+      "status": "pass",
+      "actual_stdout": "30\n"
+    },
+    {
+      "case_id": "T04",
+      "stdin": "60\n",
+      "expected_stdout": "30\n",
+      "status": "pass",
+      "actual_stdout": "30\n"
+    },
+    {
+      "case_id": "T05",
+      "stdin": "120\n",
+      "expected_stdout": "60\n",
+      "status": "pass",
+      "actual_stdout": "60\n"
+    },
+    {
+      "case_id": "T06",
+      "stdin": "121\n",
+      "expected_stdout": "80\n",
+      "status": "pass",
+      "actual_stdout": "80\n"
+    },
+    {
+      "case_id": "T07",
+      "stdin": "300\n",
+      "expected_stdout": "120\n",
+      "status": "pass",
+      "actual_stdout": "120\n"
+    },
+    {
+      "case_id": "T08",
+      "stdin": "301\n",
+      "expected_stdout": "130\n",
+      "status": "pass",
+      "actual_stdout": "130\n"
+    },
+    {
+      "case_id": "T09",
+      "stdin": "540\n",
+      "expected_stdout": "160\n",
+      "status": "pass",
+      "actual_stdout": "160\n"
+    },
+    {
+      "case_id": "T10",
+      "stdin": "1440\n",
+      "expected_stdout": "160\n",
+      "status": "pass",
+      "actual_stdout": "160\n"
+    }
+  ]
+}

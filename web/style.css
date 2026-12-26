@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{--ink:#1a3241;--accent:#096d61;--line:#dce5e5;--soft:#e6f5ef;--quiet:#586f79}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:15px/1.65 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1540px;margin:auto;padding:0 3vw}
+header{background:white;border-bottom:1px solid var(--line)}header .wrap{padding-block:17px}header strong{font-size:20px;letter-spacing:.05em}
+.brand{background:var(--accent);color:white;border-radius:11px;padding:10px 7px;font:bold 16px/1.2 monospace}
+.sep{height:18px;border-left:1px solid var(--line);margin-inline:6px}
+.row,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+h1,h2,h3,p{margin:0}h2{font-size:17px;font-weight:650}h3{font-size:15px;margin:17px 0 7px}p{margin:7px 0 10px;overflow-wrap:anywhere}
+button,input,select,textarea,a{font:inherit;color:inherit;background:white;border:1px solid #cddbdd;border-radius:8px;padding:7px 12px;max-width:100%}button,select,a{cursor:pointer;font-size:14px}
+button:hover,a:hover{background:#edf6f4;border-color:#9bc7bf}a{text-decoration:none}
+.plain{padding:3px;border:0;color:var(--accent);background:transparent}
+button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:550}button.primary:hover{background:#075a50}
+button:disabled{opacity:.6;cursor:wait}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #47aa9a;outline-offset:1px}
+textarea,input{display:block;width:100%;margin:5px 0}
+small,.muted{font-size:13px;color:var(--quiet)}
+.heading{margin:25px 0 19px}#course{font-size:23px;letter-spacing:.02em;font-weight:650;max-width:min(52vw,520px);padding:1px 15px 1px 0;border:none;background:transparent}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+#metrics>div,.panel{background:white;min-width:0;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 4px #17384c04}
+#metrics>div{padding:14px 21px;position:relative}
+#metrics b{font:600 29px/1.45 system-ui;display:block;letter-spacing:-.8px}#metrics b small{letter-spacing:0;font-weight:400;padding-left:6px}
+#metrics>div:nth-child(3) b{color:#a15513}#metrics>div:last-child b,.teal{color:var(--accent)}
+#progress{margin:-6px 0 14px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(205px, .77fr) minmax(418px,2.15fr) minmax(300px,1.19fr);gap:16px;align-items:start;padding-bottom:80px}
+aside.panel{padding:15px}#filter{font-size:13px;padding:4px 7px}
+#roster{margin-top:13px;max-height:70vh;overflow:auto}
+#roster button{display:block;width:100%;text-align:left;padding:12px 11px;border:1px solid transparent;border-bottom-color:#edf1f1;margin-bottom:3px;overflow-wrap:anywhere}
+#roster button strong{font-size:16px}#roster .active{border-color:#97cdc0;background:#e9f6f2;color:#075e57}
+.tag{font-size:12px;padding:2px 7px;border-radius:5px;color:#326089;background:#eaf1f9}.tentative,.partial,.needs_review,.pending{background:#fff1d9;color:#8d4d0f}.confirmed{color:#006856;background:#d8f3e8}
+#details{padding:21px 23px;overflow-wrap:anywhere}#details h2{font-size:21px}
+.big{font:600 24px/1.4 system-ui}
+.hint,.flag,.reply{padding:11px 13px;border-radius:8px;margin:11px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hint{background:#eaf6f2;color:#165b51}.flag{background:#fff6e7;color:#814413}
+.flag p{margin:3px 0}.flag small{color:inherit}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;font-weight:500;background:#f2f6f7}th:nth-child(-n+3),.scores td:nth-child(-n+3){white-space:nowrap}tr.bad{color:#a05013}
+.scroll{overflow:auto}pre{background:#f1f5f7;padding:14px;font:13px/1.65 Menlo,monospace;white-space:pre-wrap;word-break:break-word;border-radius:9px}
+details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:550;font-size:14px;color:var(--accent)}#edit{border-top:1px solid var(--line)}
+.weights label{font-size:13px;flex:1;min-width:74px}
+.chat{position:sticky;top:12px}.chat small{display:block;margin-top:5px;font-size:12px}
+#messages{max-height:47vh;overflow:auto;margin:14px 0;scrollbar-width:thin}
+.reply{background:#f1f5f7}.reply.mine{background:var(--soft);margin-left:auto;width:fit-content;max-width:94%;color:#165b51}.reply small{margin:0 0 6px}.reply p{margin-bottom:3px}
+.chips{gap:6px;margin-top:10px}.chips button{font-size:12px;padding:4px 8px;color:var(--accent);border-radius:20px}
+#ask{position:relative;margin:12px 0 7px}#question{padding:10px 48px 10px 11px;font-size:14px;resize:vertical}#ask button{position:absolute;bottom:9px;right:10px;font-size:18px;padding:1px 10px}
+dialog{width:min(640px,94vw);max-height:90vh;border:none;border-radius:16px;padding:25px;color:inherit}dialog::backdrop{background:#15344a61}
+dialog label{display:block;margin:12px 0;font-size:14px}dialog select{display:block;margin-top:5px}fieldset{margin:0;padding:0;border:none}
+.case{display:grid;grid-template-columns:45px 1fr 1fr 58px;gap:8px;align-items:center}.case textarea{font:13px/1.4 monospace}.case input{width:auto;display:inline}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#193949;color:white;border-radius:12px;padding:10px 17px;z-index:10;max-width:90vw}
+.error{color:#9f3924}.empty{padding:28px 6px;color:var(--quiet)}.link{border:none;background:transparent;color:var(--accent);text-decoration:underline;padding:2px 5px}
+@media(max-width:1060px){.grid{grid-template-columns:210px 1fr}.chat{grid-column:1/-1;position:static}.wrap{padding-inline:18px}}
+@media(max-width:740px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}#metrics{grid-template-columns:1fr 1fr;gap:8px}#metrics>div{padding:10px 14px}.wrap{padding-inline:12px}header .muted,.sep{display:none}header strong{font-size:16px}header button{font-size:13px;padding:6px}#course{font-size:19px;max-width:64vw}#details{padding:13px}.row{gap:6px}#roster{max-height:185px}.scores td,.scores th{font-size:12px;padding:7px 4px}.chat{order:1}#details{order:2}.heading{margin:15px 0}}

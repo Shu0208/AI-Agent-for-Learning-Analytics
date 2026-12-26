@@ -1,0 +1,2 @@
+# Container base: docker.io/library/python:3.12-slim
+# Python standard library only. No pip packages.

@@ -1,0 +1,27 @@
+test_crash_even_with_deduction (test_final.FinalTests.test_crash_even_with_deduction) ... ok
+test_model_down (test_final.FinalTests.test_model_down) ... ok
+test_no_checks_preserves_function (test_final.FinalTests.test_no_checks_preserves_function) ... ok
+test_only_format (test_final.FinalTests.test_only_format) ... ok
+test_clean_scores_ready (test_flags.FlagTests.test_clean_scores_ready) ... ok
+test_correction_changes_only_selected_criterion (test_flags.FlagTests.test_correction_changes_only_selected_criterion) ... ok
+test_full_marks_on_failed_boundary_is_tentative (test_flags.FlagTests.test_full_marks_on_failed_boundary_is_tentative) ... ok
+test_specific_issue_does_not_replace_valid_draft_mark (test_flags.FlagTests.test_specific_issue_does_not_replace_valid_draft_mark) ... ok
+test_unavailable_dimension_is_not_zero (test_flags.FlagTests.test_unavailable_dimension_is_not_zero) ... ok
+test_valid_draft_survives_missing_review (test_flags.FlagTests.test_valid_draft_survives_missing_review) ... ok
+test_boundary_hint (test_platform.Platform.test_boundary_hint) ... ok
+test_confirm_guards (test_platform.Platform.test_confirm_guards) ... ok
+test_duplicate_rejected_together (test_platform.Platform.test_duplicate_rejected_together) ... ok
+test_means_and_counts (test_platform.Platform.test_means_and_counts) ... ok
+test_missing_model_keeps_verified_stats (test_platform.Platform.test_missing_model_keeps_verified_stats) ... ok
+test_reference_and_custom (test_platform.Platform.test_reference_and_custom) ... ok
+test_reject_bad_weight (test_platform.Platform.test_reject_bad_weight) ... ok
+test_runner_limits (test_platform.Platform.test_runner_limits) ... ok
+test_scope_and_history (test_platform.Platform.test_scope_and_history) ... ok
+test_upload_validation (test_platform.Platform.test_upload_validation) ... ok
+test_official_outcomes (test_tools.WorkerTests.test_official_outcomes) ... ok
+test_probe_only_reads_a_teacher_case (test_tools.WorkerTests.test_probe_only_reads_a_teacher_case) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.203s
+
+OK

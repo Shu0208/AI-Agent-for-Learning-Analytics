@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程式批改室｜教師工作台</title><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="wrap row between">
+<div class="row"><span class="brand">&lt;/&gt;</span><strong>程式批改室</strong><span class="sep"></span><span class="muted">教師工作台</span></div>
+<div class="row"><button id="new">＋ 建立作業</button><button class="primary" id="upload">↑ 匯入程式</button></div>
+</div></header>
+<main class="wrap">
+<div class="row between heading">
+<div class="row"><select id="course" aria-label="切換作業"></select><button id="spec" class="plain">題目與配分 ↗</button></div>
+<div class="row"><a id="csv">匯出 CSV</a><a id="json">下載完整紀錄</a></div>
+</div>
+<div id="metrics"></div>
+<div id="progress" role="status" hidden></div>
+<div class="grid">
+<aside class="panel"><div class="row between"><h2>作業清單</h2><select id="filter" aria-label="篩選"><option value="all">全部</option><option value="waiting">待處理</option><option value="help">需協助</option><option value="confirmed">已確認</option></select></div>
+<div id="roster"></div></aside>
+<article id="details" class="panel"></article>
+<section class="panel chat"><div class="row between"><h2><span class="teal">✦</span> 教師助理</h2><button id="reset" class="plain">新對話</button></div>
+<small id="model"></small>
+<div id="messages" aria-live="polite"></div>
+<div class="chips"><button data-prompt="班上表現如何？">班級概況</button><button data-prompt="哪個測試最多人錯？">常錯測試</button><button data-prompt="誰需要協助？">協助名單</button></div>
+<form id="ask"><textarea id="question" placeholder="詢問本題成績或接續追問…" required rows="2" maxlength="350"></textarea><button aria-label="送出問題" class="primary">↑</button></form>
+<small>數字由系統計算，模型的教學建議請先核對。</small>
+</section></div>
+</main>
+<dialog id="create">
+<div class="row between"><h2>建立作業</h2><button data-close>關閉</button></div>
+<form id="taskForm">
+<label>作業名稱<input id="title" required maxlength="60" placeholder="例如：程式設計甲班 · 第四週"></label>
+<div class="row"><label>題目<select id="template"><option value="01_scores">成績統計</option><option value="02_parking">停車費試算</option><option value="03_words">最高詞頻</option><option value="custom">自訂題目</option></select></label>
+<label>批改語言<select id="language"><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label></div>
+<fieldset id="extra" hidden disabled>
+<label>題目及輸入輸出格式<textarea id="brief" required rows="3" maxlength="3000"></textarea></label>
+<label>評分規準<textarea id="guide" required rows="2" maxlength="1200">依題意判斷主要演算法、邊界處理、輸出規格與可讀性，扣分請附證據。</textarea></label>
+<div class="weights row" id="weights"></div>
+<small>總分須為 100。功能分須能平分給十個正式案例。</small>
+<label>參考解（選填，若填寫會先在隔離執行器驗證所有案例）<textarea rows="3" id="reference"></textarea></label>
+<h3>測試案例</h3><p>支援多行及空輸入，空格會保留。勾選「邊界」可啟用分項提醒。</p>
+<div id="cases"></div><button type="button" id="probe">＋ 加入診斷補測</button>
+</fieldset>
+<p class="muted">各份作業的成績和對話分開保存。建立後題目和規準固定。</p>
+<button class="primary" id="createSubmit">建立並切換</button>
+</form></dialog>
+<dialog id="import"><div class="row between"><h2>匯入 Python 程式</h2><button data-close>關閉</button></div>
+<form id="filesForm"><p id="destination"></p><label>選擇一份或多份 .py 檔<input id="files" type="file" accept=".py" multiple required></label>
+<p>使用 UTF-8，每檔最多 16 KiB，每批 1 至 40 份。檔名即為作業代碼，請使用英數字、中文、底線或連字號，並避免重複。</p>
+<button class="primary">加入批改佇列</button></form></dialog>
+<dialog id="instructions"><div class="row between"><h2>題目與配分</h2><button data-close>關閉</button></div><div id="info"></div></dialog>
+<div id="notice" role="alert" hidden></div>
+<script src="/ui.js"></script></body></html>

@@ -1,0 +1,17 @@
+﻿ID,task,sample,diagnosis,expected,actual,failed,verified,status,total,flags,seconds,calls,extra,run
+C01,01_scores,S01,完整處理空資料、門檻及格式。,60,60,,PASS,proposed,95,,7.786,3,0,20261226T124210Z-ad230c6819d2
+C02,01_scores,S03,空資料會除以零；非空資料仍可正常計算。,54,54,T02,PASS,tentative,79,edge_interrupted blank_source,4.878,4,1,20261226T124218Z-a28148c04db3
+C03,01_scores,S04,恰好 60 分被排除於及格人數。,42,42,T03 T05 T07,PASS,tentative,77,boundary_full blank_source,6.136,5,2,20261226T124223Z-af87826aec5d
+C04,01_scores,S06,只讀第一行，多行資料被截斷。,54,54,T07,PASS,proposed,89,,5.083,4,1,20261226T124230Z-d6d411ec1ad9
+C05,01_scores,S08,數值大致正確，輸出少一位小數。,0,0,T01 T02 T03 T04 T05 T06 T07 T08 T09 T10,PASS,tentative,35,blank_source mean_format,5.865,5,2,20261226T124235Z-cec2258b1173
+C06,01_scores,S14,輸出敘述缺少右括號，整份檔案無法解析。,0,0,T01 T02 T03 T04 T05 T06 T07 T08 T09 T10,PASS,tentative,25,blank_source,5.712,5,2,20261226T124241Z-78d489a2728b
+C07,02_parking,S01,按各時段累加並套用上限。,60,60,,PASS,proposed,95,,6.184,3,0,20261226T124247Z-a7a46abc97c0
+C08,02_parking,S03,整點也多收一小時，0 分鐘也收費。,36,36,T02 T04 T05 T07,PASS,tentative,76,boundary_full,6.45,5,2,20261226T124253Z-0618999740ad
+C09,02_parking,S04,高額費用未套用 160 元上限。,54,54,T10,PASS,tentative,89,boundary_full,5.198,4,1,20261226T124259Z-d68d45ed5fa4
+C10,02_parking,S07,第 3～5 小時使用了第一段費率。,42,42,T06 T07 T08,PASS,tentative,82,boundary_full,6.051,5,2,20261226T124305Z-1c2faa9bb1de
+C11,02_parking,S13,剩餘 1～59 分鐘時迴圈沒有減少分鐘數，會逾時。,36,36,T01 T03 T06 T08,PASS,tentative,63,edge_interrupted,14.642,5,2,20261226T124311Z-c5a9211b193c
+C12,03_words,S01,正確分詞、計數並處理同票。,60,60,,PASS,proposed,90,,6.891,3,0,20261226T124326Z-95004577d204
+C13,03_words,S02,同票時保留最早出現的單字。,48,48,T05 T09,PASS,proposed,78,,6.196,5,2,20261226T124333Z-dda5aab06502
+C14,03_words,S04,沒有統一大小寫，導致同詞被拆成多個計數。,48,48,T04 T09,PASS,proposed,78,,6.029,5,2,20261226T124339Z-534062439385
+C15,03_words,S10,空詞集仍呼叫 min，拋出 ValueError。,48,48,T02 T03,PASS,tentative,70,edge_interrupted,5.607,4,1,20261226T124345Z-695b147bc815
+C16,03_words,S13,無單字時的標記大小寫錯誤。,48,48,T02 T03,PASS,needs_review,,,1.861,2,1,20261226T124351Z-b35c4376bcf9

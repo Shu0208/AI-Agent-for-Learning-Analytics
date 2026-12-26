@@ -1,0 +1,32 @@
+{
+  "count": 16,
+  "outcomes": {
+    "pass": 115,
+    "runtime_error": 3,
+    "wrong_output": 28,
+    "syntax_error": 10,
+    "timeout": 4
+  },
+  "states": {
+    "proposed": 6,
+    "tentative": 9,
+    "needs_review": 1
+  },
+  "flags": {
+    "edge_interrupted": 3,
+    "blank_source": 4,
+    "boundary_full": 4,
+    "mean_format": 1
+  },
+  "reviews": {
+    "keep": 15
+  },
+  "model_calls": 67,
+  "extra_tools": 21,
+  "mean_s": 6.29,
+  "median_s": 6.04,
+  "min_s": 1.861,
+  "max_s": 14.642
+}
+
+Verified teacher keys, traces, totals, CSV and summary.
